@@ -1,0 +1,69 @@
+== Ambiente ==
+data: 2026-12-04 13:18:57
+sistema: Linux-6.8.0-149-generic-aarch64-with-glibc2.35
+máquina: aarch64  processador: aarch64
+núcleos lógicos: 4
+python: 3.10.12 (CPython)
+memória: 4000424 kB
+corpus codigo_python: /usr/lib/python3.10/*.py (4711542 bytes)
+corpus executavel: /usr/bin/python3.10 (5668008 bytes)
+parâmetros: tamanhos=[1000, 10000, 100000, 1000000] repeticoes=5
+
+== Experimento 1: compressão por distribuição e tamanho ==
+  uniforme_256           n=    1000  k=249  L=7.845  total_C=    1489  (148.9%)  t_c=0.001s t_d=0.001s
+  uniforme_256           n=   10000  k=256  L=7.997  total_C=   10519  (105.2%)  t_c=0.001s t_d=0.005s
+  uniforme_256           n=  100000  k=256  L=8.000  total_C=  100522  (100.5%)  t_c=0.005s t_d=0.048s
+  uniforme_256           n= 1000000  k=256  L=8.000  total_C= 1000522  (100.1%)  t_c=0.045s t_d=0.473s
+  dna_4                  n=    1000  k=  4  L=2.000  total_C=     268  (26.8%)  t_c=0.000s t_d=0.000s
+  dna_4                  n=   10000  k=  4  L=2.000  total_C=    2518  (25.2%)  t_c=0.000s t_d=0.002s
+  dna_4                  n=  100000  k=  4  L=2.000  total_C=   25018  (25.0%)  t_c=0.003s t_d=0.015s
+  dna_4                  n= 1000000  k=  4  L=2.000  total_C=  250018  (25.0%)  t_c=0.034s t_d=0.154s
+  pt_sintetico           n=    1000  k= 35  L=4.129  total_C=     597  (59.7%)  t_c=0.000s t_d=0.000s
+  pt_sintetico           n=   10000  k= 40  L=4.177  total_C=    5312  (53.1%)  t_c=0.001s t_d=0.003s
+  pt_sintetico           n=  100000  k= 40  L=4.193  total_C=   52501  (52.5%)  t_c=0.004s t_d=0.028s
+  pt_sintetico           n= 1000000  k= 40  L=4.187  total_C=  523527  (52.4%)  t_c=0.039s t_d=0.275s
+  geometrica_16          n=    1000  k= 10  L=2.021  total_C=     283  (28.3%)  t_c=0.000s t_d=0.000s
+  geometrica_16          n=   10000  k= 15  L=1.984  total_C=    2520  (25.2%)  t_c=0.000s t_d=0.002s
+  geometrica_16          n=  100000  k= 16  L=1.992  total_C=   24941  (24.9%)  t_c=0.004s t_d=0.016s
+  geometrica_16          n= 1000000  k= 16  L=2.001  total_C=  250184  (25.0%)  t_c=0.035s t_d=0.155s
+  binaria_95_5           n=    1000  k=  2  L=1.000  total_C=     139  (13.9%)  t_c=0.000s t_d=0.000s
+  binaria_95_5           n=   10000  k=  2  L=1.000  total_C=    1264  (12.6%)  t_c=0.000s t_d=0.001s
+  binaria_95_5           n=  100000  k=  2  L=1.000  total_C=   12514  (12.5%)  t_c=0.004s t_d=0.010s
+  binaria_95_5           n= 1000000  k=  2  L=1.000  total_C=  125014  (12.5%)  t_c=0.035s t_d=0.098s
+  codigo_python          n=    1000  k= 55  L=4.756  total_C=     715  (71.5%)  t_c=0.000s t_d=0.000s
+  codigo_python          n=   10000  k= 88  L=4.887  total_C=    6296  (63.0%)  t_c=0.001s t_d=0.003s
+  codigo_python          n=  100000  k= 95  L=4.646  total_C=   58273  (58.3%)  t_c=0.004s t_d=0.030s
+  codigo_python          n= 1000000  k= 96  L=4.626  total_C=  578424  (57.8%)  t_c=0.041s t_d=0.294s
+  executavel             n=    1000  k=132  L=3.875  total_C=     759  (75.9%)  t_c=0.000s t_d=0.000s
+  executavel             n=   10000  k=256  L=5.964  total_C=    7977  (79.8%)  t_c=0.001s t_d=0.004s
+  executavel             n=  100000  k=256  L=4.857  total_C=   61237  (61.2%)  t_c=0.005s t_d=0.030s
+  executavel             n= 1000000  k=256  L=5.641  total_C=  705624  (70.6%)  t_c=0.044s t_d=0.346s
+  -> ../resultados/compressao_bruto.csv
+  -> ../resultados/compressao_resumo.csv
+
+== Experimento 2: construção da árvore vs k ==
+  k=     16  heap=0.00001s  comparações=114  comp/(k log2 k)=1.781
+  k=     32  heap=0.00001s  comparações=328  comp/(k log2 k)=2.050
+  k=     64  heap=0.00003s  comparações=775  comp/(k log2 k)=2.018
+  k=    128  heap=0.00007s  comparações=1809  comp/(k log2 k)=2.019
+  k=    256  heap=0.00017s  comparações=4160  comp/(k log2 k)=2.031
+  k=    512  heap=0.00031s  comparações=9341  comp/(k log2 k)=2.027
+  k=   1024  heap=0.00067s  comparações=20798  comp/(k log2 k)=2.031
+  k=   2048  heap=0.00150s  comparações=45600  comp/(k log2 k)=2.024
+  k=   4096  heap=0.00361s  comparações=99545  comp/(k log2 k)=2.025
+  k=   8192  heap=0.00753s  comparações=215650  comp/(k log2 k)=2.025
+  k=  16384  heap=0.01608s  comparações=463919  comp/(k log2 k)=2.023
+  k=  32768  heap=0.03323s  comparações=993307  comp/(k log2 k)=2.021
+  k=  65536  heap=0.07296s  comparações=2118244  comp/(k log2 k)=2.020
+  k= 131072  heap=0.19368s  comparações=4499575  comp/(k log2 k)=2.019
+  k= 262144  heap=0.58420s  comparações=9522200  comp/(k log2 k)=2.018
+  -> ../resultados/construcao_k.csv
+
+== Experimento 3: tempo das etapas vs n ==
+  n=   10000  frequencias=0.0002s  arvore+codigos=0.0001s  codificar=0.0002s  decodificar=0.0028s
+  n=   30000  frequencias=0.0007s  arvore+codigos=0.0001s  codificar=0.0006s  decodificar=0.0083s
+  n=  100000  frequencias=0.0021s  arvore+codigos=0.0001s  codificar=0.0019s  decodificar=0.0275s
+  n=  300000  frequencias=0.0060s  arvore+codigos=0.0001s  codificar=0.0058s  decodificar=0.0825s
+  n= 1000000  frequencias=0.0214s  arvore+codigos=0.0001s  codificar=0.0191s  decodificar=0.2755s
+  n= 3000000  frequencias=0.0591s  arvore+codigos=0.0002s  codificar=0.0570s  decodificar=0.8262s
+  -> ../resultados/tempo_n.csv

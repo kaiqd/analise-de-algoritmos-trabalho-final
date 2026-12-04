@@ -1,0 +1,9 @@
+data: 2026-12-04 13:18:57
+sistema: Linux-6.8.0-149-generic-aarch64-with-glibc2.35
+máquina: aarch64  processador: aarch64
+núcleos lógicos: 4
+python: 3.10.12 (CPython)
+memória: 4000424 kB
+corpus codigo_python: /usr/lib/python3.10/*.py (4711542 bytes)
+corpus executavel: /usr/bin/python3.10 (5668008 bytes)
+parâmetros: tamanhos=[1000, 10000, 100000, 1000000] repeticoes=5
